@@ -1,14 +1,22 @@
 // The Robots Moved In: One-Line Joke Contest
-// Writes one single-line joke about robots quietly taking over everyday life
-// to /output/entry.txt. Node 22 runs this TypeScript file as-is.
+// Writes one single-line joke about robots quietly taking over everyday life.
+
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const JOKE =
-  "My kettle gives me a performance review every morning at 6:47 a.m. — yesterday it docked me a star for scalding the milk on 3 December and put my tea on probation.";
+  "For six months my robot vacuum cleaned around my shoes; this morning they were polished and lined up by the front door, toes facing out.";
 
-// Gate self-check: one line, UTF-8, 1-240 characters, not only whitespace.
-if (JOKE.length < 1 || JOKE.length > 240 || !/\S/.test(JOKE) || JOKE.includes("\n")) {
-  throw new Error(`Joke fails the gate: ${JOKE.length} characters`);
+// Gate self-check: UTF-8 text, 1 to 240 characters, not only whitespace,
+// and a single line (no newline characters).
+const charCount = [...JOKE].length;
+if (charCount < 1 || charCount > 240) {
+  throw new Error(`JOKE must be 1-240 characters, got ${charCount}`);
+}
+if (JOKE.trim().length === 0) {
+  throw new Error("JOKE must not be only whitespace");
+}
+if (JOKE.includes("\n") || JOKE.includes("\r")) {
+  throw new Error("JOKE must be a single line");
 }
 
 mkdirSync("/output", { recursive: true });
